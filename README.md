@@ -15,7 +15,7 @@ A collection of watch faces for my ultra-long-battery-life reflective LCD smart 
 
 ## Setup and build
 
-Each face is its own git repo (cloned from the tick-engine app template) and pulls in `tick-headers` as a submodule. All faces build the same way, so the steps below apply to any folder.
+This repo has no submodules. Each face is a git subtree of the tick-engine app template, and `tick-headers/` at the root is a subtree shared by every face through a `tick-headers` symlink in each face folder. All faces build the same way, so the steps below apply to any folder.
 
 ### Build a face
 
@@ -23,16 +23,10 @@ Each face is its own git repo (cloned from the tick-engine app template) and pul
 # pick a face
 cd analog
 
-# fetch tick-headers (first time only)
-git submodule update --init --recursive
-
 # build and package
 just build
 
 # OTHERS
-
-# pull the latest face and update tick-headers
-just update
 
 # print a disassembly of the face
 just disasm
@@ -53,8 +47,8 @@ Every face has the same structure.
 | `package.json` | Face metadata: `name`, `version`, `author` and a 12x12 `icon_grid` (`X` is a lit pixel) shown in the face menu. |
 | `CMakeLists.txt` | Cross-compile setup for `rv32im`, linking with `common/linker.ld`. Fails with a hint if the toolchain or `tick-headers` is missing. |
 | `common/` | `crt0.S` startup code, `linker.ld` and `pack_meta.py`, which builds the `.mbin`. |
-| `tick-headers/` | Submodule with the `mirror_target.h` and `mirror_bindings.h` headers that define the face API. |
-| `justfile` | Shortcuts for `update`, `build`, `disasm` and `clean`. |
+| `tick-headers` | Symlink to the shared `tick-headers/` at the repo root, which has the `mirror_target.h` and `mirror_bindings.h` headers that define the face API. |
+| `justfile` | Shortcuts for `build`, `disasm` and `clean`. |
 | `build/` | Build output (ignored by git). |
 
 To make a new face:

@@ -1,19 +1,19 @@
 {
-  "name": "App",
+  "name": "Horizon",
   "version": "1",
   "author": "Ari S.",
   "icon_grid": [
-      "............",
-      "....X..X....",
-      "....XXXX....",
-      "...X....X...",
-      "..X..X...X..",
-      "..X..X...X..",
-      "..X...X..X..",
+      "...XXXXXX...",
       "..X......X..",
-      "...X....X...",
-      "....XXXX....",
-      "....X..X....",
+      ".X........X.",
+      "X..........X",
+      "X..........X",
+      "XXXXXXXXXXXX",
+      "XXXXXXXXXXXX",
+      "XXXXXXXXXXXX",
+      ".XXXXXXXXXX.",
+      "..XXXXXXXX..",
+      "...XXXXXX...",
       "............"
   ]
 }

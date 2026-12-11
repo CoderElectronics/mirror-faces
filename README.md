@@ -43,16 +43,6 @@ just clean
 
 The output is `build/app.mbin`, the face binary with its metadata header (name, version, author and icon from `package.json`) prepended. `build/app.elf` and `build/app.bin` are the intermediate files. Please give it a unique filename before uploading.
 
-### Build every face
-
-From the root of this repo:
-
-```sh
-for f in analog digital horizon radar slides words; do
-  (cd "$f" && git submodule update --init --recursive && just build)
-done
-```
-
 ## Face layout
 
 Every face has the same structure.
